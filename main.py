@@ -29,6 +29,13 @@ ENTRY = (
 
 
 def main() -> None:
+    # Self-check the competition gate before writing: the entry must be
+    # UTF-8 text of 1 to 600 characters, not only white space. Fail loudly
+    # here instead of shipping an entry the gate would refuse.
+    if not ENTRY.strip() or len(ENTRY) > 600:
+        raise SystemExit(
+            "entry fails the 1-600 character gate: %d characters" % len(ENTRY)
+        )
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
